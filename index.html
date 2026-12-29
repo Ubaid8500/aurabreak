@@ -3,13 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AuraBreak for Windows</title>
-<meta name="description" content="AuraBreak shows tea, lunch, prayer, water, deadline and home time as living 3D scenes on every PC in the office. Download it for Windows.">
-<meta property="og:title" content="AuraBreak for Windows">
-<meta property="og:description" content="Tea, lunch, prayer and home time as living 3D scenes on every PC in the office.">
+<title>Office Break Reminder Software for Windows | AuraBreak</title>
+<meta name="description" content="Remind every PC in the office at the same minute: tea, lunch, prayer, water, deadlines and home time, as living 3D scenes. For Windows 10 and 11.">
+<link rel="canonical" href="https://ubaid8500.github.io/aurabreak/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#bfe3a8">
+<meta property="og:site_name" content="AuraBreak">
+<meta property="og:title" content="Office Break Reminder Software for Windows | AuraBreak">
+<meta property="og:description" content="Remind every PC in the office at the same minute: tea, lunch, prayer, water, deadlines and home time, as living 3D scenes. For Windows 10 and 11.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ubaid8500.github.io/aurabreak/">
-<meta property="og:image" content="https://ubaid8500.github.io/aurabreak/media/tea-wide.jpg">
+<meta property="og:image" content="https://ubaid8500.github.io/aurabreak/media/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The AuraBreak control centre: the next break in a dark room, with the day drawn as neon signs">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="media/icon.png">
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
@@ -63,6 +70,10 @@ header a:not(.brand) { font-weight: 580; text-decoration: none; padding: 8px 0; 
 .day span { font-size: 14px; font-variant-numeric: tabular-nums; } .day strong { font-weight: 660; font-size: 17px; }
 .day button:hover { background: color-mix(in srgb, var(--ink) 12%, transparent); } .day [aria-pressed=true] { background: var(--ink); color: var(--btn); }
 
+/* The day as neon signs */
+.dayview { background: #0f0c0b; color: #fff4e6; } .dayview p { margin-top: 16px; font-size: 18px; color: #d3c5b8; } .dayview img { margin-top: clamp(28px, 4vw, 52px); width: 100%; border-radius: 18px; box-shadow: 0 0 0 1px #33261f, 0 0 120px -10px rgb(255 157 46 / .35); }
+.who { background: #171110; color: #fff4e6; } .uses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(30px, 4vw, 56px) clamp(32px, 6vw, 96px); margin-top: clamp(28px, 4vw, 52px); } .uses div { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px 24px; } .uses .sign { grid-row: 1 / 3; filter: drop-shadow(0 0 14px var(--n)); } .uses h3 { align-self: end; } .uses p { color: #d3c5b8; }
+
 /* One message, one person */
 .talk { background: var(--orange); color: #1f1104; overflow: clip; }
 .talk .in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
@@ -102,18 +113,22 @@ footer { background: var(--night); color: #a9b6d0; font-size: 15px; padding: 22p
   header a.hide { display: none; }
   .room { gap: 8px; padding-top: 10px; } .pitch { padding-bottom: 22px; } .pc { width: 100%; min-width: 0; } .stand { height: 22px; }
   .day { grid-template-columns: repeat(8, 122px); width: max-content; } .desk { scrollbar-width: none; }
-  .steps { grid-template-columns: minmax(0, 1fr); max-width: 520px; } .facts { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: minmax(0, 1fr); max-width: 520px; } .facts, .uses { grid-template-columns: minmax(0, 1fr); }
   .pair img:last-child { left: 0; width: 58%; } .pair { padding-bottom: 20%; }
 }
 @media (max-width: 560px) { .words .acts { display: none; } .sound { right: 8px; top: 8px; padding: 8px 11px; } .sound span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .get { width: 100%; justify-content: center; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 </style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://ubaid8500.github.io/aurabreak/#site", "url": "https://ubaid8500.github.io/aurabreak/", "name": "AuraBreak"}, {"@type": "SoftwareApplication", "@id": "https://ubaid8500.github.io/aurabreak/#app", "name": "AuraBreak", "url": "https://ubaid8500.github.io/aurabreak/", "description": "Remind every PC in the office at the same minute: tea, lunch, prayer, water, deadlines and home time, as living 3D scenes. For Windows 10 and 11.", "applicationCategory": "BusinessApplication", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "1.5.0", "fileSize": "24 MB", "downloadUrl": "https://github.com/Ubaid8500/aurabreak/releases/latest/download/AuraBreak-Setup.exe", "image": "https://ubaid8500.github.io/aurabreak/media/icon.png", "screenshot": ["https://ubaid8500.github.io/aurabreak/media/app-today.jpg", "https://ubaid8500.github.io/aurabreak/media/app-reminders.jpg", "https://ubaid8500.github.io/aurabreak/media/app-messages.jpg", "https://ubaid8500.github.io/aurabreak/media/app-access.jpg"], "softwareHelp": {"@type": "CreativeWork", "url": "https://ubaid8500.github.io/aurabreak/AuraBreak-Owner-Guide.pdf"}, "featureList": ["Break reminders on every office PC at the same minute", "Prayer times for your city, with the azaan", "Lunch, tea, water, stretch, deadline and home time reminders", "Private messages to one employee", "Access for managers", "Different times for teams and shifts"]}, {"@type": "FAQPage", "@id": "https://ubaid8500.github.io/aurabreak/#faq", "mainEntity": [{"@type": "Question", "name": "How do I remind all employees to take a break at the same time?", "acceptedAnswer": {"@type": "Answer", "text": "Install AuraBreak on your PC and set the break times. Then install it on each employee’s PC and type your join code once. From then on every PC shows the break on the same minute, and every change you make arrives by itself."}}, {"@type": "Question", "name": "Can it remind people of prayer times?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose your city, and the five prayer times follow the sun each day. Only the azaan plays at prayer time, never music."}}, {"@type": "Question", "name": "Can different teams have different break times?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Make a team, such as Night shift or Design, and choose which team sees each reminder."}}, {"@type": "Question", "name": "Does it watch or record my employees?", "acceptedAnswer": {"@type": "Answer", "text": "No. AuraBreak does not record screens, keys or websites. The owner sees which PCs are online, the last break shown, and the answers people send."}}, {"@type": "Question", "name": "Does it work without the internet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. After setup it works inside your own office network."}}, {"@type": "Question", "name": "Why does Windows warn me about the file?", "acceptedAnswer": {"@type": "Answer", "text": "Windows warns about every new program that has no paid signing certificate yet, and AuraBreak does not have one. Download it only from this page. You can compare the file with the SHA-256 code at the bottom of the page."}}, {"@type": "Question", "name": "Do I need administrator rights?", "acceptedAnswer": {"@type": "Answer", "text": "No. It installs for the person who is signed in. When you turn on the office connection, Windows Firewall may ask once. Allow private networks."}}, {"@type": "Question", "name": "Does every PC have to be in the same place?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. All PCs must be on the same office Wi-Fi or cable network."}}, {"@type": "Question", "name": "I already have an older version. What do I do?", "acceptedAnswer": {"@type": "Answer", "text": "Run the new file over it. Your times and settings stay. To give a manager access, the owner’s PC and the manager’s PC both need version 1.4 or newer."}}, {"@type": "Question", "name": "How do I remove it?", "acceptedAnswer": {"@type": "Answer", "text": "Open Windows Settings, then Apps, find AuraBreak and click Uninstall. It asks if you also want to delete your schedule."}}]}]}
+</script>
 </head>
 <body>
 
 <section class="office" id="top">
   <header>
     <a class="brand" href="#top"><img src="media/icon.png" alt="" width="30" height="30">AuraBreak</a>
+    <a class="hide" href="#day-view">The day</a>
     <a class="hide" href="#messages">Messages</a>
     <a class="hide" href="#access">Managers</a>
     <a class="hide" href="#setup">Set it up</a>
@@ -123,9 +138,9 @@ footer { background: var(--night); color: #a9b6d0; font-size: 15px; padding: 22p
   <div class="room">
     <div class="pitch">
       <h1>Every PC in the office takes a break together</h1>
-      <p>Tea, lunch, prayer, water and home time arrive as living 3D scenes. The owner sets the times once, and every PC shows them on the same minute.</p>
+      <p>AuraBreak is break reminder software for offices. Tea, lunch, prayer, water and home time arrive as living 3D scenes, and every PC shows them on the same minute.</p>
       <a class="get" href="https://github.com/Ubaid8500/aurabreak/releases/latest/download/AuraBreak-Setup.exe"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5v10M5.5 8.5 10 13l4.5-4.5M3 17.2h14"/></svg>Download for Windows</a>
-      <small>Version 1.4, 24 MB, for Windows 10 and 11.<br>The same file goes on the owner’s PC and every employee’s PC.</small>
+      <small>Version 1.5, 24 MB, for Windows 10 and 11.<br>The same file goes on the owner’s PC and every employee’s PC.</small>
     </div>
     <div class="pc">
       <div class="bezel"><div class="screen" id="screen">
@@ -140,6 +155,12 @@ footer { background: var(--night); color: #a9b6d0; font-size: 15px; padding: 22p
 </section>
 
 <main>
+<section class="band dayview" id="day-view"><div class="in">
+  <h2>The whole working day, as neon signs on your wall</h2>
+  <p>Every break has its own sign. It glows until its time has passed, so you see what is left of the day in one look. The next break stands in the room, live in 3D.</p>
+  <img src="media/app-today.jpg" width="2400" height="1350" loading="lazy" alt="The Today page of AuraBreak: a countdown to the next tea break beside a live 3D teapot, and the day below it as a line of neon signs">
+</div></section>
+
 <section class="band talk" id="messages"><div class="in">
   <div class="copy">
     <h2>Ask one person, and read the answer at your desk</h2>
@@ -155,6 +176,16 @@ footer { background: var(--night); color: #a9b6d0; font-size: 15px; padding: 22p
     <h2>Let your manager set the times, and stay in charge</h2>
     <p>One switch gives a manager or CEO the timings on their own PC, for the whole company or for one team. Everyone else can only look.</p>
     <p>You see every change they make and can put it back with one click. Turn the switch off, and their access ends at once.</p>
+  </div>
+</div></section>
+
+<section class="band who" id="who"><div class="in">
+  <h2>For any office where people forget to stop</h2>
+  <div class="uses">
+    <div><svg class="sign" style="--n:#ff9d2e" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 28h29v9a13 13 0 0 1-13 13h-3a13 13 0 0 1-13-13zM42 31h4a6.500 6.500 0 0 1 0 13h-5.500M9 56h38" stroke="#ff9d2e" stroke-width="9" opacity=".2"/><path d="M13 28h29v9a13 13 0 0 1-13 13h-3a13 13 0 0 1-13-13zM42 31h4a6.500 6.500 0 0 1 0 13h-5.500M9 56h38" stroke="#ff9d2e" stroke-width="3.6"/><path d="M13 28h29v9a13 13 0 0 1-13 13h-3a13 13 0 0 1-13-13zM42 31h4a6.500 6.500 0 0 1 0 13h-5.500M9 56h38" stroke="#fff" stroke-width="1.1" opacity=".85"/><path d="M21 21c0-5 4.500-5 4.500-10M33 21c0-5 4.500-5 4.500-10" stroke="#ffe9c9" stroke-width="9" opacity=".2"/><path d="M21 21c0-5 4.500-5 4.500-10M33 21c0-5 4.500-5 4.500-10" stroke="#ffe9c9" stroke-width="3.6"/><path d="M21 21c0-5 4.500-5 4.500-10M33 21c0-5 4.500-5 4.500-10" stroke="#fff" stroke-width="1.1" opacity=".85"/></svg><h3>Agencies and studios</h3><p>People stay in one task for hours. A tea break on every screen at once is easier to take than one that somebody has to announce.</p></div>
+    <div><svg class="sign" style="--n:#ff3655" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 7h34M15 57h34M20 7v9c0 8 12 10 12 16s-12 8-12 16v9M44 7v9c0 8-12 10-12 16s12 8 12 16v9" stroke="#ff3655" stroke-width="9" opacity=".2"/><path d="M15 7h34M15 57h34M20 7v9c0 8 12 10 12 16s-12 8-12 16v9M44 7v9c0 8-12 10-12 16s12 8 12 16v9" stroke="#ff3655" stroke-width="3.6"/><path d="M15 7h34M15 57h34M20 7v9c0 8 12 10 12 16s-12 8-12 16v9M44 7v9c0 8-12 10-12 16s12 8 12 16v9" stroke="#fff" stroke-width="1.1" opacity=".85"/><path d="M26 17h12M32 38v7M26 51h12" stroke="#ffcf8a" stroke-width="9" opacity=".2"/><path d="M26 17h12M32 38v7M26 51h12" stroke="#ffcf8a" stroke-width="3.6"/><path d="M26 17h12M32 38v7M26 51h12" stroke="#fff" stroke-width="1.1" opacity=".85"/></svg><h3>Teams with deadlines</h3><p>Set the time work is due. The right team sees a warning 60, 15 or any number of minutes before, and nobody else is disturbed.</p></div>
+    <div><svg class="sign" style="--n:#4f9dff" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M46 38A19 19 0 1 1 25.500 17 15 15 0 0 0 46 38z" stroke="#4f9dff" stroke-width="9" opacity=".2"/><path d="M46 38A19 19 0 1 1 25.500 17 15 15 0 0 0 46 38z" stroke="#4f9dff" stroke-width="3.6"/><path d="M46 38A19 19 0 1 1 25.500 17 15 15 0 0 0 46 38z" stroke="#fff" stroke-width="1.1" opacity=".85"/><path d="M42 8h12L42 21h12M32 21h7l-7 8h7" stroke="#dbe9ff" stroke-width="9" opacity=".2"/><path d="M42 8h12L42 21h12M32 21h7l-7 8h7" stroke="#dbe9ff" stroke-width="3.6"/><path d="M42 8h12L42 21h12M32 21h7l-7 8h7" stroke="#fff" stroke-width="1.1" opacity=".85"/></svg><h3>Call centres and night shifts</h3><p>Each shift or team has its own break times. If someone is on a full-screen call, only a small note appears in the corner.</p></div>
+    <div><svg class="sign" style="--n:#25e6ac" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 55V39c0-8 12-11 12-19 0 8 12 11 12 19v16M9 55V27l3.500-6 3.500 6v28M48 55V27l3.500-6 3.500 6v28M5 55h54" stroke="#25e6ac" stroke-width="9" opacity=".2"/><path d="M20 55V39c0-8 12-11 12-19 0 8 12 11 12 19v16M9 55V27l3.500-6 3.500 6v28M48 55V27l3.500-6 3.500 6v28M5 55h54" stroke="#25e6ac" stroke-width="3.6"/><path d="M20 55V39c0-8 12-11 12-19 0 8 12 11 12 19v16M9 55V27l3.500-6 3.500 6v28M48 55V27l3.500-6 3.500 6v28M5 55h54" stroke="#fff" stroke-width="1.1" opacity=".85"/><path d="M27 55v-7a5 5 0 0 1 10 0v7M34.500 5.500a5 5 0 1 0 2.500 7.500 4.600 4.600 0 0 1-2.500-7.500z" stroke="#ffe6a6" stroke-width="9" opacity=".2"/><path d="M27 55v-7a5 5 0 0 1 10 0v7M34.500 5.500a5 5 0 1 0 2.500 7.500 4.600 4.600 0 0 1-2.500-7.500z" stroke="#ffe6a6" stroke-width="3.6"/><path d="M27 55v-7a5 5 0 0 1 10 0v7M34.500 5.500a5 5 0 1 0 2.500 7.500 4.600 4.600 0 0 1-2.500-7.500z" stroke="#fff" stroke-width="1.1" opacity=".85"/></svg><h3>Offices that pray together</h3><p>Fajr, Dhuhr, Asr, Maghrib and Isha follow the sun in your city. The azaan plays alone, with no music, until it is complete.</p></div>
   </div>
 </div></section>
 
@@ -183,12 +214,17 @@ footer { background: var(--night); color: #a9b6d0; font-size: 15px; padding: 22p
 </div></section>
 
 <section class="band" id="questions"><div class="in">
-  <h2>Questions before you install</h2>
+  <h2>Questions people ask first</h2>
   <div class="asks">
-    <details open><summary>Why does Windows warn me about the file?</summary><p>Windows warns about every new program that has no paid signing certificate yet, and AuraBreak does not have one. Download it only from this page. You can compare the file with the SHA-256 code at the bottom of the page.</p></details>
+    <details open><summary>How do I remind all employees to take a break at the same time?</summary><p>Install AuraBreak on your PC and set the break times. Then install it on each employee’s PC and type your join code once. From then on every PC shows the break on the same minute, and every change you make arrives by itself.</p></details>
+    <details><summary>Can it remind people of prayer times?</summary><p>Yes. Choose your city, and the five prayer times follow the sun each day. Only the azaan plays at prayer time, never music.</p></details>
+    <details><summary>Can different teams have different break times?</summary><p>Yes. Make a team, such as Night shift or Design, and choose which team sees each reminder.</p></details>
+    <details><summary>Does it watch or record my employees?</summary><p>No. AuraBreak does not record screens, keys or websites. The owner sees which PCs are online, the last break shown, and the answers people send.</p></details>
+    <details><summary>Does it work without the internet?</summary><p>Yes. After setup it works inside your own office network.</p></details>
+    <details><summary>Why does Windows warn me about the file?</summary><p>Windows warns about every new program that has no paid signing certificate yet, and AuraBreak does not have one. Download it only from this page. You can compare the file with the SHA-256 code at the bottom of the page.</p></details>
     <details><summary>Do I need administrator rights?</summary><p>No. It installs for the person who is signed in. When you turn on the office connection, Windows Firewall may ask once. Allow <b>private networks</b>.</p></details>
     <details><summary>Does every PC have to be in the same place?</summary><p>Yes. All PCs must be on the same office Wi-Fi or cable network.</p></details>
-    <details><summary>I already have an older version. What do I do?</summary><p>Run the new file over it. Your times and settings stay. To give a manager access, the owner’s PC and the manager’s PC both need version 1.4.</p></details>
+    <details><summary>I already have an older version. What do I do?</summary><p>Run the new file over it. Your times and settings stay. To give a manager access, the owner’s PC and the manager’s PC both need version 1.4 or newer.</p></details>
     <details><summary>How do I remove it?</summary><p>Open Windows Settings, then Apps, find AuraBreak and click Uninstall. It asks if you also want to delete your schedule.</p></details>
   </div>
 </div></section>
@@ -198,9 +234,9 @@ footer { background: var(--night); color: #a9b6d0; font-size: 15px; padding: 22p
   <div class="copy">
     <h2>Give your office its first break today</h2>
     <a class="get" href="https://github.com/Ubaid8500/aurabreak/releases/latest/download/AuraBreak-Setup.exe"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5v10M5.5 8.5 10 13l4.5-4.5M3 17.2h14"/></svg>Download for Windows</a>
-    <p>New to it? The <a href="AuraBreak-Owner-Guide.pdf">owner’s guide</a> shows every step in pictures (38 pages, PDF, 8 MB).</p>
+    <p>New to it? The <a href="AuraBreak-Owner-Guide.pdf">owner’s guide</a> shows every step in pictures (38 pages, PDF, 9 MB).</p>
   </div>
-  <dl><dt>Version</dt><dd>1.4.0</dd><dt>Works on</dt><dd>Windows 10 and 11</dd><dt>File</dt><dd>AuraBreak-Setup.exe, 24 MB</dd><dt>SHA-256</dt><dd><code>7b15db7500947e8210e5e5cfcbd6b78c5f5a9cccbe12c3d418e038b70eabf1a3</code></dd></dl>
+  <dl><dt>Version</dt><dd>1.5.0</dd><dt>Works on</dt><dd>Windows 10 and 11</dd><dt>File</dt><dd>AuraBreak-Setup.exe, 24 MB</dd><dt>SHA-256</dt><dd><code>0005e893b716d3d3e5bbdd6e747daf131a00be4b42376d5a1ceb4341909f9c9d</code></dd></dl>
 </div></section>
 <footer><div class="in"><p>AuraBreak. The company and names in the pictures are examples.</p><span>Azaan: recording by Aaqib Azeez, public domain (CC0)</span><a href="https://github.com/Ubaid8500/aurabreak/releases">All versions</a></div></footer>
 
