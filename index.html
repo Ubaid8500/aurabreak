@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AuraBreak for Windows</title>
+<meta name="description" content="AuraBreak shows tea, lunch, prayer, water, deadline and home time as living 3D scenes on every PC in the office. Download it for Windows.">
+<meta property="og:title" content="AuraBreak for Windows">
+<meta property="og:description" content="Tea, lunch, prayer and home time as living 3D scenes on every PC in the office.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ubaid8500.github.io/aurabreak/">
+<meta property="og:image" content="https://ubaid8500.github.io/aurabreak/media/tea-wide.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/icon.png">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Bricolage; src: url(fonts/bricolage.woff2) format('woff2'); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
+@font-face { font-family: Instrument; src: url(fonts/instrument.woff2) format('woff2'); font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; }
+:root { color-scheme: light; --wall: #bfe3a8; --ink: #0f3327; --paper: #ffffff; --night: #101b33; --orange: #ff8a3d; }
+* { box-sizing: border-box; margin: 0; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body { background: #fff; color: var(--night); font: 450 17px/1.55 Instrument, 'Segoe UI', sans-serif; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, summary { font-family: Bricolage, 'Segoe UI', sans-serif; font-stretch: 88%; letter-spacing: -.018em; line-height: 1.06; text-wrap: balance; }
+h1 { font-size: clamp(34px, 3.7vw, 56px); font-weight: 760; }
+h2 { font-size: clamp(30px, 3.4vw, 48px); font-weight: 740; }
+h3 { font-size: 22px; font-weight: 700; line-height: 1.15; }
+p { text-wrap: pretty; max-width: 62ch; }
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 3px; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 6px; }
+.band { padding: clamp(56px, 7vw, 104px) max(5vw, 18px); }
+.in { max-width: 1240px; margin: 0 auto; }
+.get { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 12px 24px; border-radius: 14px; font-weight: 660; font-size: 18px; text-decoration: none; background: var(--ink); color: var(--btn, #fff); transition: transform .2s cubic-bezier(.2, 1.4, .4, 1); }
+.get:hover { transform: translateY(-2px); } .get:active { transform: scale(.98); }
+.get svg { width: 20px; height: 20px; flex: none; }
+
+/* The office: a wall in the colour of the moment, one monitor, one desk */
+.office { background: var(--wall); color: var(--ink); display: grid; grid-template-rows: auto 1fr auto; min-height: min(100svh, 900px); transition: background .6s, color .6s; }
+header { display: flex; align-items: center; gap: 26px; padding: 14px max(4vw, 18px); }
+.brand { display: flex; align-items: center; gap: 11px; margin-right: auto; font: 740 21px/1 Bricolage, sans-serif; font-stretch: 88%; letter-spacing: -.02em; text-decoration: none; }
+.brand img { width: 30px; height: 30px; }
+header a:not(.brand) { font-weight: 580; text-decoration: none; padding: 8px 0; } header a:not(.brand):hover { text-decoration: underline; }
+.room { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 9fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding: 0 max(4vw, 18px); max-width: 1560px; width: 100%; margin: 0 auto; }
+.pitch { display: grid; gap: 18px; justify-items: start; padding: 12px 0 28px; }
+.pitch p { font-size: 18px; } .pitch small { font-size: 15px; line-height: 1.5; }
+.pc { align-self: end; justify-self: center; width: min(100%, calc((100svh - 236px) * 1.7), 1080px); min-width: min(100%, 520px); }
+.bezel { background: #14171d; border-radius: 16px; padding: 10px 10px 12px; box-shadow: 0 30px 50px -30px rgb(0 0 0 / .55); }
+.screen { position: relative; aspect-ratio: 16 / 9; border-radius: 7px; overflow: hidden; container-type: inline-size; background: #222 center/cover; }
+.screen video { width: 100%; height: 100%; object-fit: cover; }
+.words { position: absolute; right: 4.6%; bottom: 7%; width: 54%; display: grid; grid-template-columns: 19.5cqw auto; gap: 3cqw; align-items: end; justify-content: end; color: var(--on); }
+.words b { font: 640 2.9cqw/1.08 Bricolage, sans-serif; font-stretch: 88%; letter-spacing: -.018em; }
+.words .left { font: 700 5.4cqw/.9 Bricolage, sans-serif; font-stretch: 80%; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.words .clock { display: flex; gap: 1.4cqw; align-items: center; font-size: 1.4cqw; line-height: 1.3; white-space: nowrap; } .words .clock strong { display: block; font-weight: 680; }
+.words .acts { display: flex; gap: .7cqw; margin-top: 1.7cqw; } .words .acts span { font-size: 1.3cqw; font-weight: 640; line-height: 1; padding: 1.3cqw 1.8cqw; border-radius: 1cqw; background: color-mix(in srgb, var(--on) 15%, transparent); white-space: nowrap; } .words .acts span:first-child { background: var(--on); color: var(--onback); }
+.sound { position: absolute; right: 12px; top: 12px; display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 14px; border-radius: 11px; background: rgb(12 14 20 / .78); color: #fff; font-weight: 600; font-size: 15px; line-height: 1; }
+.sound svg { width: 18px; height: 18px; }
+.stand { height: clamp(18px, 4.6svh, 44px); width: 17%; margin: 0 auto; background: linear-gradient(#20242c, #2f343e); clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%); }
+.foot { height: 9px; width: 30%; margin: 0 auto; border-radius: 6px 6px 0 0; background: #14171d; }
+.desk { background: color-mix(in srgb, var(--wall), #000 13%); padding: 8px max(4vw, 18px); overflow-x: auto; transition: background .6s; }
+.day { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(112px, 1fr)); gap: 6px; max-width: 1440px; margin: 0 auto; }
+.day button { width: 100%; min-height: 60px; padding: 9px 14px; border-radius: 12px; text-align: left; display: grid; gap: 1px; line-height: 1.25; }
+.day span { font-size: 14px; font-variant-numeric: tabular-nums; } .day strong { font-weight: 660; font-size: 17px; }
+.day button:hover { background: color-mix(in srgb, var(--ink) 12%, transparent); } .day [aria-pressed=true] { background: var(--ink); color: var(--btn); }
+
+/* One message, one person */
+.talk { background: var(--orange); color: #1f1104; overflow: clip; }
+.talk .in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
+.talk .copy { display: grid; gap: 18px; }
+.pair { position: relative; padding-bottom: 12%; }
+.pair img:first-child { border-radius: 14px; box-shadow: 0 30px 60px -30px rgb(60 20 0 / .6); width: 100%; }
+.pair img:last-child { position: absolute; left: -7%; bottom: 0; width: 50%; box-shadow: 0 24px 50px -18px rgb(60 20 0 / .65); border: 3px solid #1f1104; }
+
+/* Setting it up */
+.steps { list-style: none; padding: 0; margin-top: clamp(28px, 4vw, 52px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 44px); }
+.steps li { display: grid; gap: 10px; align-content: start; }
+.shot { aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; margin-bottom: 8px; background: #e8ecf2; } .shot img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+.warn { aspect-ratio: 4 / 3; margin-bottom: 8px; border-radius: 14px; background: #0a5bc4; color: #fff; padding: 9% 8%; display: flex; flex-direction: column; gap: 10px; font: 400 15px/1.45 'Segoe UI', sans-serif; }
+.warn b { font-size: clamp(19px, 1.9vw, 25px); font-weight: 400; line-height: 1.2; } .warn u { text-underline-offset: 3px; } .warn span { margin-top: auto; align-self: end; border: 2px solid #fff; padding: 7px 18px; }
+
+/* Good manners */
+.quiet { background: #dff1ea; color: #0f3327; }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(32px, 6vw, 96px); margin-top: clamp(24px, 3vw, 44px); }
+.facts div { padding: 22px 0; border-top: 1.5px solid rgb(15 51 39 / .25); display: grid; gap: 7px; }
+
+.asks { max-width: 860px; margin-top: 28px; }
+details { border-top: 1.5px solid #d5dbe6; } details:last-child { border-bottom: 1.5px solid #d5dbe6; }
+summary { cursor: pointer; padding: 19px 40px 19px 0; font-size: 21px; font-weight: 680; list-style: none; position: relative; } summary::-webkit-details-marker { display: none; }
+summary::after { content: ''; position: absolute; right: 8px; top: 24px; width: 10px; height: 10px; border: solid currentColor; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform .2s; } [open] summary::after { transform: translateY(5px) rotate(225deg); }
+details p { padding: 0 40px 22px 0; }
+
+.last { background: var(--night); color: #f2f5fb; --ink: var(--orange); --btn: #1f1104; }
+.last .in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 80px); align-items: end; } .last .copy { display: grid; gap: 20px; justify-items: start; }
+dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 9px 22px; font-size: 16px; } dt { color: #a9b6d0; } dd { margin: 0; overflow-wrap: anywhere; } dd code { font: 13px/1.5 Consolas, monospace; }
+footer { background: var(--night); color: #a9b6d0; font-size: 15px; padding: 22px max(5vw, 18px) 34px; } footer .in { border-top: 1px solid #2b3856; padding-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 28px; } footer p { margin-right: auto; }
+
+@media (max-width: 900px) {
+  .office { min-height: 0; } .room, .talk .in, .last .in { grid-template-columns: minmax(0, 1fr); }
+  header a.hide { display: none; }
+  .room { gap: 8px; padding-top: 10px; } .pitch { padding-bottom: 22px; } .pc { width: 100%; min-width: 0; } .stand { height: 22px; }
+  .day { grid-template-columns: repeat(8, 122px); width: max-content; } .desk { scrollbar-width: none; }
+  .steps { grid-template-columns: minmax(0, 1fr); max-width: 520px; } .facts { grid-template-columns: minmax(0, 1fr); }
+  .pair img:last-child { left: 0; width: 58%; } .pair { padding-bottom: 20%; }
+}
+@media (max-width: 560px) { .words .acts { display: none; } .sound { right: 8px; top: 8px; padding: 8px 11px; } .sound span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .get { width: 100%; justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<section class="office" id="top">
+  <header>
+    <a class="brand" href="#top"><img src="media/icon.png" alt="" width="30" height="30">AuraBreak</a>
+    <a class="hide" href="#messages">Messages</a>
+    <a class="hide" href="#setup">Set it up</a>
+    <a class="hide" href="#questions">Questions</a>
+    <a href="AuraBreak-Owner-Guide.pdf">Guide</a>
+  </header>
+  <div class="room">
+    <div class="pitch">
+      <h1>Every PC in the office takes a break together</h1>
+      <p>Tea, lunch, prayer, water and home time arrive as living 3D scenes. The owner sets the times once, and every PC shows them on the same minute.</p>
+      <a class="get" href="https://github.com/Ubaid8500/aurabreak/releases/latest/download/AuraBreak-Setup.exe"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5v10M5.5 8.5 10 13l4.5-4.5M3 17.2h14"/></svg>Download for Windows</a>
+      <small>Version 1.3, 24 MB, for Windows 10 and 11.<br>The same file goes on the owner’s PC and every employee’s PC.</small>
+    </div>
+    <div class="pc">
+      <div class="bezel"><div class="screen" id="screen">
+        <video id="film" muted loop playsinline aria-label="A break scene from AuraBreak"></video>
+        <div class="words" aria-hidden="true"><b id="say"></b><div><div class="clock"><span class="left" id="left"></span><span><strong id="what"></strong><span id="when"></span></span></div><div class="acts"><span id="act"></span><span>Remind me in 5 minutes</span></div></div></div>
+        <button class="sound" id="sound" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.8v4.4h3l4 3.3v-11l-4 3.3z" fill="currentColor"/><path id="waves" d="m13.4 8 4 4m0-4-4 4"/></svg><span id="soundtext">Turn on the sound</span></button>
+      </div></div>
+      <div class="stand"></div><div class="foot"></div>
+    </div>
+  </div>
+  <div class="desk"><ol class="day" id="day" aria-label="One day in the office. Choose a moment to see it."></ol></div>
+</section>
+
+<main>
+<section class="band talk" id="messages"><div class="in">
+  <div class="copy">
+    <h2>Ask one person, and read the answer at your desk</h2>
+    <p>Choose an employee, write your message and send. It opens on that person’s screen only, and nobody else sees it.</p>
+    <p>They answer with one click or in their own words. If they are busy, the card comes back in 10 minutes. If their PC is off, the message waits for it.</p>
+  </div>
+  <div class="pair"><img src="media/app-messages.jpg" width="1620" height="1140" loading="lazy" alt="The Messages page on the owner’s PC, with a conversation with one employee"><img src="media/card.jpg" width="1040" height="758" loading="lazy" alt="The card on the employee’s screen: Can you come to my office? With three answer buttons and a box to write in"></div>
+</div></section>
+
+<section class="band" id="setup"><div class="in">
+  <h2>Ready before the next tea</h2>
+  <ol class="steps">
+    <li><div class="warn" role="img" aria-label="The blue Windows message. Click More info, then Run anyway."><b>Windows protected your PC</b><p>Microsoft Defender SmartScreen prevented an unrecognized app from starting.</p><u>More info</u><span>Run anyway</span></div>
+      <h3>1. Run the file on your PC</h3><p>AuraBreak is new and not signed yet, so Windows shows this blue message. Click <b>More info</b>, then <b>Run anyway</b>. If your browser asks about the file, choose <b>Keep</b>.</p></li>
+    <li><div class="shot"><img src="media/app-reminders.jpg" width="1620" height="1140" loading="lazy" alt="The Reminders page with the day’s breaks and their times"></div>
+      <h3>2. Choose “I set the times”</h3><p>Enter your company name, city and working hours. AuraBreak plans the day for you, and you can change any time later.</p></li>
+    <li><div class="shot"><img src="media/app-pcs.jpg" width="1620" height="1140" loading="lazy" alt="The Office PCs page with the join code and the connected PCs"></div>
+      <h3>3. Add your employees</h3><p>Turn on the connection on the <b>Office PCs</b> page. Then run the same file on each employee’s PC, choose <b>I work here</b> and type the join code.</p></li>
+  </ol>
+</div></section>
+
+<section class="band quiet"><div class="in">
+  <h2>It knows when to be quiet</h2>
+  <div class="facts">
+    <div><h3>During a full-screen call</h3><p>A small note appears in the corner instead of the full screen, so nobody is interrupted in front of a client.</p></div>
+    <div><h3>At prayer time</h3><p>Only the azaan plays. There is no bell and no music, and the screen waits until the azaan is complete. Times follow the sun in your city.</p></div>
+    <div><h3>With your people’s privacy</h3><p>AuraBreak does not record what anyone does. The owner sees which PCs are online, the last break shown, and the answers people send.</p></div>
+    <div><h3>Without the internet</h3><p>After setup it works inside your own office network. If the owner’s PC is off, the other PCs keep their breaks.</p></div>
+    <div><h3>On older PCs</h3><p>It checks each PC and lowers the picture quality where needed. A PC that cannot show 3D gets a simple full-screen message at the same time.</p></div>
+    <div><h3>For teams and shifts</h3><p>Give the night shift or one team its own times. Pause everything for a day, or call everyone right now with one button.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="questions"><div class="in">
+  <h2>Questions before you install</h2>
+  <div class="asks">
+    <details open><summary>Why does Windows warn me about the file?</summary><p>Windows warns about every new program that has no paid signing certificate yet, and AuraBreak does not have one. Download it only from this page. You can compare the file with the SHA-256 code at the bottom of the page.</p></details>
+    <details><summary>Do I need administrator rights?</summary><p>No. It installs for the person who is signed in. When you turn on the office connection, Windows Firewall may ask once. Allow <b>private networks</b>.</p></details>
+    <details><summary>Does every PC have to be in the same place?</summary><p>Yes. All PCs must be on the same office Wi-Fi or cable network.</p></details>
+    <details><summary>I already have an older version. What do I do?</summary><p>Run the new file over it. Your times and settings stay. For messages, the owner’s PC and the employee’s PC both need version 1.3.</p></details>
+    <details><summary>How do I remove it?</summary><p>Open Windows Settings, then Apps, find AuraBreak and click Uninstall. It asks if you also want to delete your schedule.</p></details>
+  </div>
+</div></section>
+</main>
+
+<section class="band last" id="download"><div class="in">
+  <div class="copy">
+    <h2>Give your office its first break today</h2>
+    <a class="get" href="https://github.com/Ubaid8500/aurabreak/releases/latest/download/AuraBreak-Setup.exe"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5v10M5.5 8.5 10 13l4.5-4.5M3 17.2h14"/></svg>Download for Windows</a>
+    <p>New to it? The <a href="AuraBreak-Owner-Guide.pdf">owner’s guide</a> shows every step in pictures (35 pages, PDF, 7 MB).</p>
+  </div>
+  <dl><dt>Version</dt><dd>1.3.0</dd><dt>Works on</dt><dd>Windows 10 and 11</dd><dt>File</dt><dd>AuraBreak-Setup.exe, 24 MB</dd><dt>SHA-256</dt><dd><code>7cd4ffdc79c02cd5f3b0926bcdc9c70906eb2e02ef9d3c4ac9b6e5ecb07af063</code></dd></dl>
+</div></section>
+<footer><div class="in"><p>AuraBreak. The company and names in the pictures are examples.</p><span>Azaan: recording by Aaqib Azeez, public domain (CC0)</span><a href="https://github.com/Ubaid8500/aurabreak/releases">All versions</a></div></footer>
+
+<script>
+{
+  const DAY = [ // the real scenes, recorded from the app
+    { key: 'tea', at: '11:00 AM', to: '11:15 AM', tab: 'Tea', name: 'Tea break', say: 'Good ideas like hot water.', left: 884, wall: '#bfe3a8', ink: '#0f3327' },
+    { key: 'water', at: '12:00 PM', to: '12:05 PM', tab: 'Water', name: 'Water', say: 'Refill the bottle, refill the brain.', left: 284, wall: '#8fe0d2', ink: '#06302f' },
+    { key: 'lunch', at: '1:15 PM', to: '2:00 PM', tab: 'Lunch', name: 'Lunch', say: 'Your desk is not a table.', left: 2674, wall: '#ffd56b', ink: '#46240a' },
+    { key: 'stretch', at: '3:00 PM', to: '3:05 PM', tab: 'Stretch', name: 'Stretch', say: 'Wiggle something.', left: 281, wall: '#a9dcf7', ink: '#0c2c4c' },
+    { key: 'prayer', at: '4:20 PM', to: '4:35 PM', tab: 'Prayer', name: 'Asr', say: 'The best pause of the day.', left: 878, act: 'Close', wall: '#8f3a1c', ink: '#fff5e4' },
+    { key: 'smoke', at: '4:45 PM', to: '4:55 PM', tab: 'Smoke break', name: 'Smoke break', say: 'Trade the ceiling for the sky.', left: 583, wall: '#5a3a86', ink: '#fff1ec' },
+    { key: 'deadline', at: '5:30 PM', due: 'Due 6:30 PM', tab: 'Deadline', name: 'Design handover', say: 'Phone away. 1 hour to go.', left: 3592, act: 'Back to it', wall: '#13505f', ink: '#fff3df' },
+    { key: 'home', at: '7:00 PM', tab: 'Home time', name: 'Home time', say: 'Dinner sounds better than email.', act: 'Good night', wall: '#7a2438', ink: '#fff0e0' }
+  ];
+  const $ = id => document.getElementById(id), film = $('film'), song = new Audio(), root = document.documentElement.style, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let now = DAY[0], began = 0, loud = false;
+  song.loop = false;
+  const dark = c => c.ink.startsWith('#ff');
+  const sing = () => { if (!loud) return song.pause(); song.src = 'media/' + now.key + '.m4a'; song.volume = .7; song.play().catch(() => hush(false)); };
+  const hush = on => { loud = on; $('sound').setAttribute('aria-pressed', on); $('soundtext').textContent = on ? 'Turn off the sound' : 'Turn on the sound'; $('waves').setAttribute('d', on ? 'M13.2 7.6a3.6 3.6 0 0 1 0 4.8M15.6 5.2a7 7 0 0 1 0 9.6' : 'm13.4 8 4 4m0-4-4 4'); if (!on) song.pause(); };
+  const tick = () => { const s = Math.max(0, now.left - Math.floor((Date.now() - began) / 1000)); $('left').textContent = now.left ? Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') : ''; };
+  const show = m => {
+    now = m; began = Date.now();
+    root.setProperty('--wall', m.wall); root.setProperty('--ink', m.ink); root.setProperty('--btn', dark(m) ? m.wall : '#fff');
+    $('screen').style.setProperty('--on', m.ink); $('screen').style.setProperty('--onback', dark(m) ? '#1b1a24' : '#fff'); $('screen').style.backgroundImage = `url(media/${m.key}-wide.jpg)`;
+    film.poster = `media/${m.key}-wide.jpg`; film.src = `media/${m.key}-wide.mp4`; if (!still) film.play().catch(() => {});
+    $('say').textContent = m.say; $('what').textContent = m.name; $('when').textContent = m.due || (m.to ? m.at + ' to ' + m.to : m.at); $('act').textContent = m.act || 'Enjoy the break'; $('left').hidden = !m.left;
+    [...$('day').querySelectorAll('button')].forEach((b, i) => b.setAttribute('aria-pressed', DAY[i] === m)); tick(); sing();
+  };
+  $('day').innerHTML = DAY.map(m => `<li><button aria-pressed="false"><span>${m.at}</span><strong>${m.tab}</strong></button></li>`).join('');
+  $('day').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(DAY[[...$('day').querySelectorAll('button')].indexOf(b)]); });
+  $('sound').onclick = () => { hush(!loud); sing(); };
+  setInterval(tick, 250); show(DAY[0]);
+}
+</script>
+</body>
+</html>
